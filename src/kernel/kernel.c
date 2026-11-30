@@ -66,12 +66,10 @@ void kernel_main(void) {
             screen_switch(SCREEN_TERMINAL);
             continue;
         }
-        
         if (character == KEY_SCREEN_2) {
             screen_switch(SECOND_SCREEN);
             continue;
         }
-        
         if (character == KEY_SCREEN_3) {
             screen_switch(THIRD_SCREEN);
             continue;
@@ -82,7 +80,6 @@ void kernel_main(void) {
             if (input_length > 0) {
                 input_length--;
                 input[input_length] = '\0';
-
                 screen_set_color(command_get_input_color(), VGA_BLACK);
                 screen_write_char('\b');
             }
@@ -93,12 +90,9 @@ void kernel_main(void) {
         if (character == '\n') {
             input[input_length] = '\0';
             screen_write_char('\n');
-
             command_execute(input);
-
             input_length = 0;
             input[0] = '\0';
-
             terminal_prompt();
             continue;
         }
@@ -110,7 +104,6 @@ void kernel_main(void) {
 
             input[input_length++] = (char)character;
             input[input_length] = '\0';
-
             screen_set_color(command_get_input_color(), VGA_BLACK);
             screen_write_char((char)character);
         }

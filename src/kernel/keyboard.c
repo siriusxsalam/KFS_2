@@ -96,32 +96,26 @@ int keyboard_getchar(void) {
             skip_extended = 1;
             continue;
         }
-
         if (skip_extended) {
             skip_extended = 0;
             continue;
         }
-
         if (scancode == 0x2A || scancode == 0x36) {
             shift_pressed = 1;
             continue;
         }
-        
         if (scancode == 0xAA || scancode == 0xB6) {
             shift_pressed = 0;
             continue;
         }
-
         if (scancode == 0x38) {
             alt_pressed = 1;
             continue;
         }
-        
         if (scancode == 0xB8) {
             alt_pressed = 0;
             continue;
         }
-
         if (scancode == 0x3A) {
             caps_lock = !caps_lock;
             continue;
@@ -134,11 +128,9 @@ int keyboard_getchar(void) {
         // Screen switching shortcuts
         if (alt_pressed) {
             if (scancode == 0x02)
-                return KEY_SCREEN_1;
-                
+                return KEY_SCREEN_1;       
             if (scancode == 0x03)
                 return KEY_SCREEN_2;
-            
             if (scancode == 0x04)
                 return KEY_SCREEN_3;
         }
@@ -154,13 +146,11 @@ int keyboard_getchar(void) {
             character = shift_table[scancode];
         else
             character = normal_table[scancode];
-
         if (caps_lock && character >= 'a' && character <= 'z')
             character -= 32;
         else if (caps_lock && shift_pressed &&
                  character >= 'A' && character <= 'Z')
             character += 32;
-
         if (character != 0)
             return character;
     }

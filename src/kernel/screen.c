@@ -98,6 +98,7 @@ static void screen_put_char(char character) {
     if (character == '\b') {
         if (cursor_x == 0 && cursor_y == 0)
             return;
+
         // Move one position backwards
         if (cursor_x > 0)
             cursor_x--;
