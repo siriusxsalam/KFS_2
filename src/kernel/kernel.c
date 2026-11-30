@@ -69,10 +69,6 @@ void kernel_main(void) {
             continue;
         }
 
-        // Accept commands only on the terminal screen
-        if (screen_get_current() != SCREEN_TERMINAL)
-            continue;
-
         // Handle Backspace
         if (character == '\b') {
             if (input_length > 0) {

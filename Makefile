@@ -1,80 +1,59 @@
+CC				= i686-elf-gcc
+AS				= nasm
+LD				= i686-elf-ld
+GRUB			= grub-mkrescue
+QEMU			= qemu-system-i386
 
-CC      = i686-elf-gcc
-AS      = nasm
-LD      = i686-elf-gcc
-GRUB    = grub-mkrescue
-QEMU    = qemu-system-i386
+GRUBFLAGS	= --locales="" --themes="" --fonts="" \
+						--install-modules="normal multiboot" --compress=xz
 
-CFLAGS  = -m32 -ffreestanding -fno-stack-protector -fno-pic \
-          -fno-builtin -O2 -Wall -Wextra -Iinclude
+ISO_DIR		= iso
+SRC_DIR		= src
+BUILD			= build
+GRUBCONF	= $(ISO_DIR)/boot/grub/grub.cfg
+NAME			= $(BUILD)/kfs_2.iso
+INC_DIR		= $(SRC_DIR)/includes
+KERNEL		= $(BUILD)/kernel.elf
 
-LDFLAGS = -T linker.ld -ffreestanding -O2 -nostdlib -nodefaultlibs \
-          -Wl,--build-id=none
+LDFLAGS 	= -T linker.ld
+ASFLAGS		= -f elf32
+CFLAGS		= -m32 -ffreestanding -fno-stack-protector -fno-pic \
+						-fno-builtin -O2 -Wall -Wextra -I$(INC_DIR)
 
-BUILD   = build
-ISO_DIR = iso
-ISO     = $(BUILD)/kfs_2.iso
-KERNEL  = $(BUILD)/kernel.elf
+INCLUDES	= $(wildcard $(INC_DIR)/*.h)
+SRC_C			= $(wildcard src/kernel/*.c)
+SRC_S			= $(wildcard src/boot/*.asm)
 
-all: $(KERNEL)
+OBJS			= $(SRC_C:$(SRC_DIR)/%.c=$(BUILD)/%.o) \
+						$(SRC_S:$(SRC_DIR)/%.asm=$(BUILD)/%.o)
 
-$(BUILD):
-	mkdir -p $(BUILD)
+all: $(NAME)
 
-$(BUILD)/boot.o: src/boot/boot.asm | $(BUILD)
-	$(AS) -f elf32 $< -o $@
+$(NAME): $(KERNEL) $(GRUBCONF)
+	$(GRUB) -o $(NAME) $(GRUBFLAGS) $(ISO_DIR)
 
-$(BUILD)/gdt_flush.o: src/boot/gdt_flush.asm | $(BUILD)
-	$(AS) -f elf32 $< -o $@
-
-$(BUILD)/kernel.o: src/kernel/kernel.c include/kernel.h include/screen.h include/keyboard.h include/printf.h include/commands.h include/stack.h include/gdt.h include/types.h | $(BUILD)
+$(BUILD)/%.o: $(SRC_DIR)/%.c $(INCLUDES)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BUILD)/gdt.o: src/kernel/gdt.c include/gdt.h include/types.h | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/%.o: $(SRC_DIR)/%.asm $(INCLUDES)
+	@mkdir -p $(dir $@)
+	$(AS) $(ASFLAGS) $< -o $@
 
-$(BUILD)/stack.o: src/kernel/stack.c include/stack.h include/printf.h include/types.h | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/commands.o: src/kernel/commands.c include/commands.h include/stack.h include/printf.h include/screen.h include/kernel.h include/types.h | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/screen.o: src/kernel/screen.c include/screen.h include/types.h | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/keyboard.o: src/kernel/keyboard.c include/keyboard.h include/types.h | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/lib.o: src/kernel/lib.c include/kernel.h include/types.h | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/printf.o: src/kernel/printf.c include/printf.h include/screen.h include/types.h | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(KERNEL): $(BUILD)/boot.o $(BUILD)/gdt_flush.o $(BUILD)/kernel.o $(BUILD)/gdt.o $(BUILD)/stack.o $(BUILD)/commands.o $(BUILD)/screen.o $(BUILD)/keyboard.o $(BUILD)/lib.o $(BUILD)/printf.o linker.ld
-	$(LD) $(LDFLAGS) -o $@ \
-		$(BUILD)/boot.o \
-		$(BUILD)/gdt_flush.o \
-		$(BUILD)/kernel.o \
-		$(BUILD)/gdt.o \
-		$(BUILD)/stack.o \
-		$(BUILD)/commands.o \
-		$(BUILD)/screen.o \
-		$(BUILD)/keyboard.o \
-		$(BUILD)/lib.o \
-		$(BUILD)/printf.o \
-		-lgcc
-
-iso: $(KERNEL)
-	mkdir -p $(ISO_DIR)/boot
+$(KERNEL): $(OBJS) linker.ld
+	$(LD) $(LDFLAGS) -o $@ $(OBJS)
 	cp $(KERNEL) $(ISO_DIR)/boot/kernel.elf
-	$(GRUB) -o $(ISO) $(ISO_DIR)
 
 run: iso
-	$(QEMU) -cdrom $(ISO) -m 128M
+	$(QEMU) -cdrom $(NAME) -m 128M
 
 clean:
-	rm -rf $(BUILD)
+	rm -rf $(OBJS)
 	rm -f $(ISO_DIR)/boot/kernel.elf
 
-.PHONY: all iso run clean
+fclean: clean
+	rm -rf $(BUILD)
+
+re: fclean all
+
+.PHONY: all re fclean iso run clean
