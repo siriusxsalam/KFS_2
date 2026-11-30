@@ -20,16 +20,17 @@ int     strcmp(const char   *str1, const char   *str2) {
 }
 
 void    *memset(void    *ptr, int   value, size_t   num) {
-    u8  *byte_ptr = (u8 *)ptr;
+    uint8_t  *byte_ptr = (uint8_t *)ptr;
 
     for (size_t i = 0; i < num; i++)
-        byte_ptr[i] = (u8)value;
+        byte_ptr[i] = (uint8_t)value;
 
     return ptr;
 }
+
 void    *memcpy(void    *dest, const void    *src, size_t   num) {
-    u8  *dst = (u8 *)dest;
-    const u8    *source = (const u8 *)src;
+    uint8_t  *dst = (uint8_t *)dest;
+    const uint8_t    *source = (const uint8_t *)src;
 
     for (size_t i = 0; i < num; i++)
         dst[i] = source[i];

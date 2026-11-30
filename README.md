@@ -67,16 +67,10 @@ The kernel segment registers are reloaded using the corresponding GDT selectors.
 
 ## Build
 
-Build the kernel:
+Build a bootable ISO:
 
 ```bash
 make
-```
-
-Create the bootable ISO:
-
-```bash
-make iso
 ```
 
 Run the kernel using QEMU:
@@ -89,10 +83,17 @@ Clean generated build files:
 
 ```bash
 make clean
+make fclean
 ```
+
+## Shortcuts
+
+- `Alt + 1`: Main Terminal screen
+- `Alt + 2`: Second Terminal screen
+- `Alt + 3`: Third Terminal screen
 
 ## Output
 
 The final bootable ISO is available at:
 
-`dist/kfs_2.iso`
+`kfs_2.iso`

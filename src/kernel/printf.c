@@ -2,7 +2,7 @@
 #include "screen.h"
 #include <stdarg.h>
 
-static void print_unsigned(u32 number, u32 base)
+static void print_unsigned(uint32_t number, uint32_t base)
 {
     char digits[] = "0123456789abcdef";
     char buffer[32];
@@ -58,29 +58,29 @@ void printk(const char *format, ...)
 
             case 'd':
             {
-                i32 number = va_arg(args, i32);
+                int32_t number = va_arg(args, int32_t);
 
                 if (number < 0)
                 {
                     screen_write("-");
-                    print_unsigned(0u - (u32)number, 10);
+                    print_unsigned(0u - (uint32_t)number, 10);
                 }
                 else
-                    print_unsigned((u32)number, 10);
+                    print_unsigned((uint32_t)number, 10);
 
                 break;
             }
 
             case 'u':
             {
-                u32 number = va_arg(args, u32);
+                uint32_t number = va_arg(args, uint32_t);
                 print_unsigned(number, 10);
                 break;
             }
 
             case 'x':
             {
-                u32 number = va_arg(args, u32);
+                uint32_t number = va_arg(args, uint32_t);
                 print_unsigned(number, 16);
                 break;
             }

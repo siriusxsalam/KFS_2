@@ -1,5 +1,5 @@
 
-; KFS_1 - Boot Entry Point
+; KFS_2 - Boot Entry Point
 
 section .multiboot
 align   4

@@ -1,4 +1,4 @@
-#include <stdint.h>
+#include "types.h"
 #include "keyboard.h"
 
 #define KEYBOARD_DATA_PORT      0x60

@@ -5,7 +5,7 @@
 #include "kernel.h"
 #include "types.h"
 
-static u8   input_color = VGA_WHITE;
+static uint8_t input_color = VGA_WHITE;
 
 static int  command_match(const char    *input, const char  *cmd) {
     while (*cmd && *input == *cmd) {
@@ -95,21 +95,21 @@ static void command_color(const char *arg)
     printk("Input color changed.\n");
 }
 
-u8  command_get_input_color(void)
+uint8_t command_get_input_color(void)
 {
     return input_color;
 }
 
-static inline u8 inb(u16 port)
+static inline uint8_t inb(uint16_t port)
 {
-    u8 value;
+    uint8_t value;
 
     __asm__ volatile ("inb %1, %0" : "=a"(value) : "Nd"(port));
 
     return value;
 }
 
-static inline void outb(u16 port, u8 value)
+static inline void outb(uint16_t port, uint8_t value)
 {
     __asm__ volatile ("outb %0, %1" : : "a"(value), "Nd"(port));
 }

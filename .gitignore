@@ -1,5 +1,5 @@
 # Compiled object files
-*.object
+*.o
 
 # Generated kernel
 kernel.elf
@@ -7,8 +7,9 @@ kernel.elf
 # Build directory contents
 build/*
 
-# Generated ISO
-*.ISO
+# Generated ISO (keep final bootable image tracked for turn-in)
+*.iso
+!/kfs_2.iso
 
 # Temporary files
 *.tmp

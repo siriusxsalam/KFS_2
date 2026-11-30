@@ -5,8 +5,8 @@
 
 #define SCREEN_COUNT    3
 #define SCREEN_TERMINAL 0
-#define SCREEN_SYSTEM   1
-#define SCREEN_DEBUG    2
+#define SECOND_SCREEN   1
+#define THIRD_SCREEN    2
 
 enum vga_color
 {
@@ -31,9 +31,9 @@ enum vga_color
 void    screen_clear(void);
 void    screen_write(const char *txt);
 void    screen_write_char(char character);
-void    screen_set_color(u8    foreground, u8 background);
-void    screen_set_cursor(u16   x, u16 y);
-void    screen_switch(u8    screen_id);
-u8      screen_get_current(void);
+void    screen_set_color(uint8_t foreground, uint8_t background);
+void    screen_set_cursor(uint16_t   x, uint16_t y);
+void    screen_switch(uint8_t    screen_id);
+uint8_t screen_get_current(void);
 
 #endif

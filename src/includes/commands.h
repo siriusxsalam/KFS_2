@@ -4,7 +4,7 @@
 #include "types.h"
 
 void    command_execute(const char  *input);
-u8   command_get_input_color(void);
+uint8_t command_get_input_color(void);
 
 
 #endif
